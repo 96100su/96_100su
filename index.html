@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@96_100su | Game Portfolio</title>
+  <title>@96_100su | Game &amp; Story Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff" as="font" crossorigin />
-<style>
-  @font-face {
-    font-family: 'DungGeunMo';
-    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-  }
+  <style>
+    @font-face {
+      font-family: 'DungGeunMo';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
 
     :root {
       --bg-color: #faf5eb;
@@ -26,6 +25,7 @@
       --text-sub: #7a6a5c;
       --accent-primary: #ff9f43;
       --accent-folder: #ffd166;
+      --accent-uzu: #d8b4fe;
       --accent-roblox: #ff6b6b;
       --accent-green: #6bcb77;
       --shadow-color: #3d332a;
@@ -41,6 +41,7 @@
       --text-sub: #b8ad9e;
       --accent-primary: #ff9f43;
       --accent-folder: #f7b731;
+      --accent-uzu: #a855f7;
       --accent-roblox: #ff6b6b;
       --accent-green: #6bcb77;
       --shadow-color: #0f0d12;
@@ -62,7 +63,7 @@
       transition: background-color 0.2s, color 0.2s;
     }
 
-    .pixel-en { font-family: 'Press Start 2P', 'Galmuri11', monospace; }
+    .pixel-en { font-family: 'Press Start 2P', 'DungGeunMo', monospace; }
 
     .container {
       width: 100%;
@@ -72,7 +73,6 @@
       gap: 16px;
     }
 
-    /* 상단 미니 헤더 바 */
     .top-bar {
       display: flex;
       align-items: center;
@@ -114,7 +114,6 @@
 
     .pixel-btn-sm:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow-color); }
 
-    /* 프로필 카드 */
     .profile-card {
       background: var(--card-bg);
       border: 3px solid var(--border-color);
@@ -169,19 +168,19 @@
     }
 
     .subtitle {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--accent-roblox);
       margin-bottom: 12px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .bio {
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--text-sub);
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
-    /* 폴더 아코디언 (기본 닫힘 상태) */
+    /* 폴더 아코디언 */
     .folder-box {
       background: var(--card-bg);
       border: 3px solid var(--border-color);
@@ -204,12 +203,21 @@
       transition: background 0.15s;
     }
 
+    .folder-box.uzu-folder .folder-header {
+      background: #f3e8ff;
+    }
+
     body.dark-mode .folder-header { background: #383045; color: var(--text-main); }
 
     .folder-box.open .folder-header {
       background: var(--accent-folder);
       color: #2d241e;
       border-bottom-color: var(--border-color);
+    }
+
+    .folder-box.uzu-folder.open .folder-header {
+      background: var(--accent-uzu);
+      color: #2d241e;
     }
 
     .folder-left { display: flex; align-items: center; gap: 14px; }
@@ -227,9 +235,9 @@
 
     .folder-title-group { display: flex; flex-direction: column; gap: 5px; }
 
-    .folder-title { font-size: 13px; font-weight: 700; }
+    .folder-title { font-size: 12px; font-weight: 700; line-height: 1.3; }
 
-    .folder-sub { font-size: 11px; opacity: 0.75; }
+    .folder-sub { font-size: 12.5px; opacity: 0.8; }
 
     .folder-content {
       display: none;
@@ -260,14 +268,14 @@
     .game-tag {
       display: inline-block;
       width: fit-content;
-      font-size: 10px;
+      font-size: 11px;
       padding: 2px 6px;
       border: 1.5px solid var(--border-color);
       background: var(--card-bg);
     }
 
-    .game-title { font-size: 14px; font-weight: 700; line-height: 1.4; }
-    .game-desc { font-size: 11.5px; color: var(--text-sub); line-height: 1.45; }
+    .game-title { font-size: 16px; line-height: 1.35; }
+    .game-desc { font-size: 13px; color: var(--text-sub); line-height: 1.45; }
 
     .play-badge {
       background: var(--accent-roblox);
@@ -278,7 +286,10 @@
       flex-shrink: 0;
     }
 
-    /* 하단 버튼 */
+    .play-badge.uzu-badge {
+      background: #7e22ce;
+    }
+
     .bottom-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .action-btn {
@@ -310,7 +321,7 @@
 
     .footer {
       text-align: center;
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--text-sub);
       margin-top: 6px;
     }
@@ -324,7 +335,7 @@
       color: #fffdf9;
       border: 2px solid var(--accent-folder);
       padding: 10px 16px;
-      font-size: 12px;
+      font-size: 13px;
       opacity: 0;
       transition: all 0.25s;
       z-index: 100;
@@ -355,13 +366,13 @@
       </div>
 
       <h1 class="handle pixel-en">@96_100su</h1>
-      <div class="subtitle pixel-en">GAME CREATOR &amp; HOME PROTECTOR</div>
-      <p class="bio">상상하던 세계를 게임으로 만듭니다 🎮<br />아래 폴더를 눌러 직접 플레이해 보세요!</p>
+      <div class="subtitle pixel-en">GAME &amp; MYSTERY CREATOR</div>
+      <p class="bio">상상하던 세계를 게임과 이야기로 만듭니다 🎮<br />아래 폴더를 눌러 직접 플레이해 보세요!</p>
     </section>
 
-    <!-- open 클래스 제거: 처음에는 닫힌 상태로 표시 -->
+    <!-- 1. 로블록스 게임 폴더 -->
     <section class="folder-box" id="robloxFolder">
-      <button class="folder-header" id="folderToggle" type="button">
+      <button class="folder-header" data-folder="robloxFolder" type="button">
         <div class="folder-left">
           <div class="folder-icon-box">
             <svg width="22" height="18" viewBox="0 0 12 10" shape-rendering="crispEdges">
@@ -376,7 +387,7 @@
           </div>
           <div class="folder-title-group">
             <span class="folder-title pixel-en">ROBLOX GAMES (3)</span>
-            <span class="folder-sub" id="folderSubText">클릭하여 게임 목록 펼치기 ▼</span>
+            <span class="folder-sub">클릭하여 게임 목록 펼치기 ▼</span>
           </div>
         </div>
       </button>
@@ -411,9 +422,52 @@
       </div>
     </section>
 
+    <!-- 2. 우즈(UZU) 머더미스터리 폴더 -->
+    <section class="folder-box uzu-folder" id="uzuFolder">
+      <button class="folder-header" data-folder="uzuFolder" type="button">
+        <div class="folder-left">
+          <div class="folder-icon-box">
+            <svg width="22" height="18" viewBox="0 0 12 10" shape-rendering="crispEdges">
+              <rect x="1" y="0" width="4" height="1" fill="#2d241e"/>
+              <rect x="0" y="1" width="1" height="8" fill="#2d241e"/>
+              <rect x="5" y="1" width="6" height="1" fill="#2d241e"/>
+              <rect x="1" y="1" width="4" height="2" fill="#fffdf9"/>
+              <rect x="1" y="2" width="10" height="7" fill="#c084fc"/>
+              <rect x="11" y="2" width="1" height="7" fill="#2d241e"/>
+              <rect x="1" y="9" width="10" height="1" fill="#2d241e"/>
+            </svg>
+          </div>
+          <div class="folder-title-group">
+            <span class="folder-title pixel-en">UZU MYSTERY (2)</span>
+            <span class="folder-sub">클릭하여 시나리오 펼치기 ▼</span>
+          </div>
+        </div>
+      </button>
+
+      <div class="folder-content">
+        <a class="game-card" href="https://uzu-app.com/ko/scenario/20015?openExternalBrowser=1" target="_blank" rel="noopener noreferrer">
+          <div class="game-info">
+            <span class="game-tag">🐯 우즈(UZU) · 머더미스터리</span>
+            <div class="game-title">산중호걸</div>
+            <div class="game-desc">깊은 산속에서 벌어지는 미스터리 추리 시나리오</div>
+          </div>
+          <span class="play-badge uzu-badge pixel-en">PLAY ▶</span>
+        </a>
+
+        <a class="game-card" href="https://uzu-app.com/ko/scenario/21579?openExternalBrowser=1" target="_blank" rel="noopener noreferrer">
+          <div class="game-info">
+            <span class="game-tag">🎹 우즈(UZU) · 머더미스터리</span>
+            <div class="game-title">불협화음</div>
+            <div class="game-desc">폭풍우 치는 저택과 피아노 선율 속에 숨겨진 진실</div>
+          </div>
+          <span class="play-badge uzu-badge pixel-en">PLAY ▶</span>
+        </a>
+      </div>
+    </section>
+
     <div class="bottom-actions">
       <a class="action-btn pixel-en" href="https://instagram.com/96_100su" target="_blank" rel="noopener noreferrer">
-        <span class="ig-badge">INSTA</span>
+        <span class="ig-badge">IG</span>
         <span>@96_100su</span>
       </a>
       <button class="action-btn pixel-en" id="copyLinkBtn" type="button">
@@ -427,13 +481,17 @@
   <div class="toast" id="toast">링크가 복사되었습니다!</div>
 
   <script>
-    const folder = document.getElementById('robloxFolder');
-    const folderSubText = document.getElementById('folderSubText');
-    document.getElementById('folderToggle').addEventListener('click', () => {
-      folder.classList.toggle('open');
-      folderSubText.textContent = folder.classList.contains('open')
-        ? '클릭하여 게임 목록 접기 ▲'
-        : '클릭하여 게임 목록 펼치기 ▼';
+    document.querySelectorAll('.folder-header').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const folder = document.getElementById(btn.dataset.folder);
+        const subText = btn.querySelector('.folder-sub');
+        const isUzu = folder.classList.contains('uzu-folder');
+        folder.classList.toggle('open');
+        const isOpen = folder.classList.contains('open');
+        subText.textContent = isOpen
+          ? (isUzu ? '클릭하여 시나리오 접기 ▲' : '클릭하여 게임 목록 접기 ▲')
+          : (isUzu ? '클릭하여 시나리오 펼치기 ▼' : '클릭하여 게임 목록 펼치기 ▼');
+      });
     });
 
     const themeBtn = document.getElementById('themeToggle');
@@ -449,7 +507,6 @@
       setTimeout(() => toast.classList.remove('show'), 2000);
     });
 
-    // avatar.jpg 흰 여백 자동 제거 및 확대 처리
     const avatarImg = document.getElementById('avatarImg');
     const autoCropAvatar = () => {
       try {
