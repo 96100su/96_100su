@@ -26,6 +26,7 @@
       --accent-primary: #ff9f43;
       --accent-folder: #ffd166;
       --accent-uzu: #d8b4fe;
+      --accent-app: #99f6e4;
       --accent-roblox: #ff6b6b;
       --accent-green: #6bcb77;
       --shadow-color: #3d332a;
@@ -42,6 +43,7 @@
       --accent-primary: #ff9f43;
       --accent-folder: #f7b731;
       --accent-uzu: #a855f7;
+      --accent-app: #2dd4bf;
       --accent-roblox: #ff6b6b;
       --accent-green: #6bcb77;
       --shadow-color: #0f0d12;
@@ -118,7 +120,7 @@
       background: var(--card-bg);
       border: 3px solid var(--border-color);
       box-shadow: 5px 5px 0 var(--shadow-color);
-      padding: 18px 20px 24px;
+      padding: 18px 20px 22px;
       text-align: center;
     }
 
@@ -178,6 +180,33 @@
       font-size: 14px;
       color: var(--text-sub);
       line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    /* 현재 개발 중 상태창 배너 */
+    .dev-status-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-color);
+      border: 2px solid var(--border-color);
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--text-main);
+      max-width: 100%;
+    }
+
+    .dev-pulse {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-green);
+      flex-shrink: 0;
+      animation: pulseDot 1.3s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
     }
 
     /* 폴더 아코디언 */
@@ -207,6 +236,10 @@
       background: #f3e8ff;
     }
 
+    .folder-box.app-folder .folder-header {
+      background: #e6fffa;
+    }
+
     body.dark-mode .folder-header { background: #383045; color: var(--text-main); }
 
     .folder-box.open .folder-header {
@@ -217,6 +250,11 @@
 
     .folder-box.uzu-folder.open .folder-header {
       background: var(--accent-uzu);
+      color: #2d241e;
+    }
+
+    .folder-box.app-folder.open .folder-header {
+      background: var(--accent-app);
       color: #2d241e;
     }
 
@@ -259,6 +297,7 @@
       padding: 14px;
       text-decoration: none;
       color: var(--text-main);
+      cursor: pointer;
     }
 
     .game-card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow-color); }
@@ -288,6 +327,10 @@
 
     .play-badge.uzu-badge {
       background: #7e22ce;
+    }
+
+    .play-badge.wip-badge {
+      background: #0d9488;
     }
 
     .bottom-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -339,6 +382,7 @@
       opacity: 0;
       transition: all 0.25s;
       z-index: 100;
+      white-space: nowrap;
     }
 
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
@@ -367,7 +411,12 @@
 
       <h1 class="handle pixel-en">@96_100su</h1>
       <div class="subtitle pixel-en">GAME CREATOR &amp; HOME PROTECTOR</div>
-      <p class="bio">게임 좋아하는 96년생 백수입니다. 🎮<br />만들기도 합니다.</p>
+      <p class="bio">게임 좋아하는 백수입니다. 🎮<br />만들기도 합니다.</p>
+
+      <div class="dev-status-banner">
+        <span class="dev-pulse"></span>
+        <span>[DEV] 픽셀 모닥불 ASMR 모바일 게임 개발 중 🔥</span>
+      </div>
     </section>
 
     <!-- 1. 로블록스 게임 폴더 -->
@@ -465,6 +514,40 @@
       </div>
     </section>
 
+    <!-- 3. 개발 중인 모바일 앱 폴더 -->
+    <section class="folder-box app-folder" id="appFolder">
+      <button class="folder-header" data-folder="appFolder" type="button">
+        <div class="folder-left">
+          <div class="folder-icon-box">
+            <svg width="22" height="18" viewBox="0 0 12 10" shape-rendering="crispEdges">
+              <rect x="1" y="0" width="4" height="1" fill="#2d241e"/>
+              <rect x="0" y="1" width="1" height="8" fill="#2d241e"/>
+              <rect x="5" y="1" width="6" height="1" fill="#2d241e"/>
+              <rect x="1" y="1" width="4" height="2" fill="#fffdf9"/>
+              <rect x="1" y="2" width="10" height="7" fill="#5eead4"/>
+              <rect x="11" y="2" width="1" height="7" fill="#2d241e"/>
+              <rect x="1" y="9" width="10" height="1" fill="#2d241e"/>
+            </svg>
+          </div>
+          <div class="folder-title-group">
+            <span class="folder-title pixel-en">MOBILE APP · DEV (1)</span>
+            <span class="folder-sub">클릭하여 개발 현황 보기 ▼</span>
+          </div>
+        </div>
+      </button>
+
+      <div class="folder-content">
+        <div class="game-card" id="wipAppCard" role="button" tabindex="0">
+          <div class="game-info">
+            <span class="game-tag">📱 Android · 픽셀 ASMR 방치형</span>
+            <div class="game-title">모닥불 ASMR 게임 (가제)</div>
+            <div class="game-desc">빗소리와 모닥불, 장비 커스텀을 즐기는 감성 힐링 앱</div>
+          </div>
+          <span class="play-badge wip-badge pixel-en">DEV 🔥</span>
+        </div>
+      </div>
+    </section>
+
     <div class="bottom-actions">
       <a class="action-btn pixel-en" href="https://instagram.com/96_100su" target="_blank" rel="noopener noreferrer">
         <span class="ig-badge">INSTA</span>
@@ -481,16 +564,20 @@
   <div class="toast" id="toast">링크가 복사되었습니다!</div>
 
   <script>
+    const folderLabels = {
+      robloxFolder: ['클릭하여 게임 목록 펼치기 ▼', '클릭하여 게임 목록 접기 ▲'],
+      uzuFolder: ['클릭하여 시나리오 펼치기 ▼', '클릭하여 시나리오 접기 ▲'],
+      appFolder: ['클릭하여 개발 현황 보기 ▼', '클릭하여 개발 현황 접기 ▲']
+    };
+
     document.querySelectorAll('.folder-header').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const folder = document.getElementById(btn.dataset.folder);
+        const id = btn.dataset.folder;
+        const folder = document.getElementById(id);
         const subText = btn.querySelector('.folder-sub');
-        const isUzu = folder.classList.contains('uzu-folder');
         folder.classList.toggle('open');
         const isOpen = folder.classList.contains('open');
-        subText.textContent = isOpen
-          ? (isUzu ? '클릭하여 시나리오 접기 ▲' : '클릭하여 게임 목록 접기 ▲')
-          : (isUzu ? '클릭하여 시나리오 펼치기 ▼' : '클릭하여 게임 목록 펼치기 ▼');
+        subText.textContent = isOpen ? folderLabels[id][1] : folderLabels[id][0];
       });
     });
 
@@ -501,10 +588,19 @@
     });
 
     const toast = document.getElementById('toast');
+    const showToast = (msg) => {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    };
+
     document.getElementById('copyLinkBtn').addEventListener('click', () => {
       navigator.clipboard?.writeText(window.location.href);
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2000);
+      showToast('링크가 복사되었습니다!');
+    });
+
+    document.getElementById('wipAppCard').addEventListener('click', () => {
+      showToast('🔥 열심히 개발 중입니다! 출시되면 바로 알려드릴게요!');
     });
 
     const avatarImg = document.getElementById('avatarImg');
