@@ -514,7 +514,41 @@
       </div>
     </section>
 
-    <!-- 3. 개발 중인 모바일 앱 폴더 -->
+    <!-- 3. 웹게임 폴더 -->
+    <section class="folder-box" id="webFolder">
+      <button class="folder-header" data-folder="webFolder" type="button">
+        <div class="folder-left">
+          <div class="folder-icon-box">
+            <svg width="22" height="18" viewBox="0 0 12 10" shape-rendering="crispEdges">
+              <rect x="1" y="0" width="4" height="1" fill="#2d241e"/>
+              <rect x="0" y="1" width="1" height="8" fill="#2d241e"/>
+              <rect x="5" y="1" width="6" height="1" fill="#2d241e"/>
+              <rect x="1" y="1" width="4" height="2" fill="#fffdf9"/>
+              <rect x="1" y="2" width="10" height="7" fill="#ff7eb6"/>
+              <rect x="11" y="2" width="1" height="7" fill="#2d241e"/>
+              <rect x="1" y="9" width="10" height="1" fill="#2d241e"/>
+            </svg>
+          </div>
+          <div class="folder-title-group">
+            <span class="folder-title pixel-en">WEB GAMES (1)</span>
+            <span class="folder-sub">클릭하여 게임 목록 펼치기 ▼</span>
+          </div>
+        </div>
+      </button>
+
+      <div class="folder-content">
+        <a class="game-card" href="https://96100su.github.io/Neon-Strike/" target="_blank" rel="noopener noreferrer">
+          <div class="game-info">
+            <span class="game-tag">⚡ 웹 · 액션 아케이드</span>
+            <div class="game-title">NEON STRIKE</div>
+            <div class="game-desc">화려한 네온 이펙트가 터지는 액션 아케이드 웹게임</div>
+          </div>
+          <span class="play-badge pixel-en">PLAY ▶</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. 개발 중인 모바일 앱 폴더 -->
     <section class="folder-box app-folder" id="appFolder">
       <button class="folder-header" data-folder="appFolder" type="button">
         <div class="folder-left">
@@ -567,6 +601,7 @@
     const folderLabels = {
       robloxFolder: ['클릭하여 게임 목록 펼치기 ▼', '클릭하여 게임 목록 접기 ▲'],
       uzuFolder: ['클릭하여 시나리오 펼치기 ▼', '클릭하여 시나리오 접기 ▲'],
+      webFolder: ['클릭하여 게임 목록 펼치기 ▼', '클릭하여 게임 목록 접기 ▲'],
       appFolder: ['클릭하여 개발 현황 보기 ▼', '클릭하여 개발 현황 접기 ▲']
     };
 
