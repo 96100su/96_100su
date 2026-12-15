@@ -451,7 +451,7 @@
           <span class="play-badge pixel-en">PLAY ▶</span>
         </a>
 
-        <div class="game-card" id="wipHaesiCard">
+        <div class="game-card" id="wipHaesiCard" role="button" tabindex="0">
           <div class="game-info">
             <span class="game-tag">🏮 웹 · 픽셀 공포 생존 · 데모</span>
             <div class="game-title">해시(亥時)</div>
@@ -619,6 +619,10 @@
 
     document.getElementById('wipAppCard').addEventListener('click', () => {
       showToast('🔥 테스터 모집 중! DM으로 문의 주세요 ✉️');
+    });
+
+    document.getElementById('wipHaesiCard').addEventListener('click', () => {
+      showToast('🏮 해시는 개발 중이에요! 조금만 기다려 주세요 🔥');
     });
 
     const avatarImg = document.getElementById('avatarImg');
