@@ -451,14 +451,14 @@
           <span class="play-badge pixel-en">PLAY ▶</span>
         </a>
 
-        <div class="game-card" id="wipHaesiCard" role="button" tabindex="0">
+        <a class="game-card" href="https://haesi.haesi.workers.dev/" target="_blank" rel="noopener noreferrer">
           <div class="game-info">
             <span class="game-tag">🏮 웹 · 픽셀 공포 생존 · 체험판</span>
             <div class="game-title">해시(亥時)</div>
             <div class="game-desc">조선 산골에서 밤을 버티는 생존 게임</div>
           </div>
-          <span class="play-badge wip-badge pixel-en">DEV 🔥</span>
-        </div>
+          <span class="play-badge pixel-en">DEMO ▶</span>
+        </a>
 
         <a class="game-card" href="https://claude.ai/artifact/LMXefMEgpJbiowPF59tQLh" target="_blank" rel="noopener noreferrer">
           <div class="game-info">
@@ -475,8 +475,8 @@
             <div class="game-title">전구 갈았습니다</div>
             <div class="game-desc">유품정리 퍼즐 게임</div>
           </div>
-          <span class="play-badge wip-badge pixel-en">DEV 🔥</span>
-        </div>
+          <span class="play-badge pixel-en">DEMO ▶</span>
+        </a>
 
         <div class="game-card wip-generic" role="button" tabindex="0">
           <div class="game-info">
@@ -484,8 +484,8 @@
             <div class="game-title">레미콘 게임</div>
             <div class="game-desc">시멘트를 배달하는 레미콘 시뮬레이션</div>
           </div>
-          <span class="play-badge wip-badge pixel-en">DEV 🔥</span>
-        </div>
+          <span class="play-badge pixel-en">DEMO ▶</span>
+        </a>
 
         <div class="game-card wip-generic" role="button" tabindex="0">
           <div class="game-info">
@@ -493,8 +493,8 @@
             <div class="game-title">레미콘 탕 계산기</div>
             <div class="game-desc">레미콘 탕수를 체크하는 계산기</div>
           </div>
-          <span class="play-badge wip-badge pixel-en">DEV 🔥</span>
-        </div>
+          <span class="play-badge pixel-en">DEMO ▶</span>
+        </a>
 
         <div class="game-card" id="wipAppCard" role="button" tabindex="0">
           <div class="game-info">
@@ -502,8 +502,8 @@
             <div class="game-title">모닥불 키우기: 힐링 방치형 게임</div>
             <div class="game-desc">빗소리와 모닥불, 장비 커스텀을 즐기는 방치형 감성 힐링 게임</div>
           </div>
-          <span class="play-badge wip-badge pixel-en">DEV 🔥</span>
-        </div>
+          <span class="play-badge pixel-en">DEMO ▶</span>
+        </a>
       </div>
     </section>
 
@@ -559,18 +559,18 @@
 
         <div class="game-card wip-generic" role="button" tabindex="0">
           <div class="game-info">
-            <span class="game-tag">🎮 로블록스 · 개발 중</span>
+            <span class="game-tag">🎮 로블록스 · RPG</span>
             <div class="game-title">SUTURA</div>
-            <div class="game-desc">준비 중인 로블록스 게임</div>
+            <div class="game-desc">개발 중인 로블록스 RPG</div>
           </div>
           <span class="play-badge wip-badge pixel-en">DEV 🔥</span>
         </div>
 
         <div class="game-card wip-generic" role="button" tabindex="0">
           <div class="game-info">
-            <span class="game-tag">🎮 로블록스 · 개발 중</span>
+            <span class="game-tag">🎮 로블록스 · 시뮬레이션</span>
             <div class="game-title">아무거나 가마솥</div>
-            <div class="game-desc">준비 중인 로블록스 게임</div>
+            <div class="game-desc">개발 중인 로블록스 시뮬레이션</div>
           </div>
           <span class="play-badge wip-badge pixel-en">DEV 🔥</span>
         </div>
@@ -677,10 +677,6 @@
 
     document.querySelectorAll('.wip-generic').forEach((el) => {
       el.addEventListener('click', () => showToast('🔥 개발 중이에요! 조금만 기다려 주세요'));
-    });
-
-    document.getElementById('wipHaesiCard').addEventListener('click', () => {
-      showToast('🏮 해시는 개발 중이에요! 조금만 기다려 주세요 🔥');
     });
 
     const avatarImg = document.getElementById('avatarImg');
