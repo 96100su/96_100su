@@ -369,6 +369,36 @@
       margin-top: 6px;
     }
 
+    .modal-back {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(30, 24, 18, 0.55);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .modal-back.show { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 420px; max-height: 88vh; overflow-y: auto;
+      background: var(--card-bg); color: var(--text-main);
+      border: 3px solid var(--border-color);
+      box-shadow: 5px 5px 0 var(--shadow-color);
+      padding: 20px 18px 18px;
+    }
+    .modal-title { font-size: 17px; font-weight: 700; margin: 0 0 6px; line-height: 1.4; }
+    .modal-sub { font-size: 13px; color: var(--text-sub); margin: 0 0 14px; }
+    .modal-step { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+    .modal-link {
+      display: block; margin-top: 6px; padding: 9px 12px;
+      background: var(--accent-app); color: #2d241e;
+      border: 3px solid var(--border-color); box-shadow: 3px 3px 0 var(--shadow-color);
+      text-decoration: none; font-size: 13px; font-weight: 700;
+    }
+    .modal-note { font-size: 12.5px; color: var(--text-sub); margin: 14px 0 0; line-height: 1.6; }
+    .modal-close {
+      width: 100%; margin-top: 16px; padding: 11px;
+      background: var(--accent-folder); color: #2d241e; font: inherit; font-weight: 700;
+      border: 3px solid var(--border-color); box-shadow: 3px 3px 0 var(--shadow-color); cursor: pointer;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -489,13 +519,13 @@
           <span class="play-badge pixel-en">PLAY ▶</span>
         </a>
 
-        <div class="game-card wip-generic" role="button" tabindex="0">
+        <div class="game-card" id="remiconTestCard" role="button" tabindex="0">
           <div class="game-info">
-            <span class="game-tag">🧮 Android · 계산기</span>
+            <span class="game-tag">🧮 Android · 비공개 테스트</span>
             <div class="game-title">레미콘 탕 계산기</div>
-            <div class="game-desc">레미콘 탕수를 체크하는 계산기</div>
+            <div class="game-desc">레미콘 탕수·운반비를 계산하는 앱 · 테스터 모집 중</div>
           </div>
-          <span class="play-badge wip-badge pixel-en">DEV 🔥</span>
+          <span class="play-badge wip-badge pixel-en">TEST 🧪</span>
         </div>
 
         <div class="game-card" id="wipAppCard" role="button" tabindex="0">
@@ -637,6 +667,20 @@
     <footer class="footer pixel-en">© 2026 @96_100su ALL PIXELS RESERVED</footer>
   </div>
 
+  <div class="modal-back" id="remiconModal" role="dialog" aria-modal="true" aria-labelledby="remiconModalTitle">
+    <div class="modal-box">
+      <h2 class="modal-title" id="remiconModalTitle">레미콘 탕수·운반비 계산기 "레미콘 탕" 테스트에 참여해 주세요 🙏</h2>
+      <p class="modal-sub">아래 3단계면 끝나요!</p>
+      <p class="modal-step"><b>① 이 링크에서 [그룹 가입] 누르기</b>
+        <a class="modal-link" href="https://groups.google.com/g/remicon-tang-testers" target="_blank" rel="noopener noreferrer">👉 그룹 가입하러 가기</a></p>
+      <p class="modal-step"><b>② 이 링크에서 [테스터 되기] 누르기</b>
+        <a class="modal-link" href="https://play.google.com/apps/testing/com.dev96100su.remicon" target="_blank" rel="noopener noreferrer">👉 테스터 되러 가기</a></p>
+      <p class="modal-step"><b>③ 같은 화면의 [Google Play에서 다운로드]를 눌러 설치하면 끝!</b></p>
+      <p class="modal-note">※ 플레이스토어에 로그인된 구글 계정으로 해 주셔야 해요.<br />※ 설치하고 14일 동안 지우지 말아 주세요.</p>
+      <button class="modal-close" id="remiconModalClose" type="button">닫기</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast">링크가 복사되었습니다!</div>
 
   <script>
@@ -682,6 +726,18 @@
     document.querySelectorAll('.wip-generic').forEach((el) => {
       el.addEventListener('click', () => showToast('🔥 개발 중이에요! 조금만 기다려 주세요'));
     });
+
+    const remiconModal = document.getElementById('remiconModal');
+    const openRemicon = () => remiconModal.classList.add('show');
+    const closeRemicon = () => remiconModal.classList.remove('show');
+    const remiconCard = document.getElementById('remiconTestCard');
+    remiconCard.addEventListener('click', openRemicon);
+    remiconCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRemicon(); }
+    });
+    document.getElementById('remiconModalClose').addEventListener('click', closeRemicon);
+    remiconModal.addEventListener('click', (e) => { if (e.target === remiconModal) closeRemicon(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeRemicon(); });
 
     const avatarImg = document.getElementById('avatarImg');
     const autoCropAvatar = () => {
