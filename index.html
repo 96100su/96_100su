@@ -513,13 +513,13 @@
           <span class="play-badge pixel-en">DEMO ▶</span>
         </a>
 
-        <div class="game-card wip-generic" role="button" tabindex="0">
+        <div class="game-card" id="chuksiTestCard" data-modal="chuksiModal" role="button" tabindex="0">
           <div class="game-info">
-            <span class="game-tag">👻 웹 · 타워 디펜스</span>
+            <span class="game-tag">👻 Android · 비공개 테스트</span>
             <div class="game-title">축시(丑時)</div>
-            <div class="game-desc">부적과 장승을 세워 대숲에서 걸어오는 귀신을 막는 한국풍 디펜스</div>
+            <div class="game-desc">귀신을 막는 한국풍 디펜스 · 테스터 모집 중</div>
           </div>
-          <span class="play-badge wip-badge pixel-en">DEV 🔥</span>
+          <span class="play-badge test-badge pixel-en">TEST 🧪</span>
         </div>
 
         <!-- 숨김: 전구 갈았습니다
@@ -542,7 +542,7 @@
           <span class="play-badge pixel-en">PLAY ▶</span>
         </a>
 
-        <div class="game-card" id="remiconTestCard" role="button" tabindex="0">
+        <div class="game-card" id="remiconTestCard" data-modal="remiconModal" role="button" tabindex="0">
           <div class="game-info">
             <span class="game-tag">🧮 Android · 비공개 테스트</span>
             <div class="game-title">레미콘 탕 계산기</div>
@@ -724,6 +724,36 @@
     </div>
   </div>
 
+  <div class="modal-back" id="chuksiModal" role="dialog" aria-modal="true" aria-labelledby="chuksiModalTitle">
+    <div class="modal-box">
+      <h2 class="modal-title" id="chuksiModalTitle">축시 테스터 모집 🙏</h2>
+      <p class="modal-sub">귀신 막기 디펜스 · 아래 3단계면 끝!</p>
+      <ol class="modal-steps">
+        <li>
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <b>그룹 가입하기</b>
+            <a class="modal-link" href="https://groups.google.com/g/chuksi-testers" target="_blank" rel="noopener noreferrer">그룹 가입하러 가기 ▶</a>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <b>테스터 되기 (Become a tester 누르기)</b>
+            <a class="modal-link" href="https://play.google.com/apps/testing/com.chuksi.game" target="_blank" rel="noopener noreferrer">테스터 되러 가기 ▶</a>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <b>그 화면에 나오는 플레이 스토어 링크로 설치하기</b>
+          </div>
+        </li>
+      </ol>
+      <button class="modal-close" type="button">닫기</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast">링크가 복사되었습니다!</div>
 
   <script>
@@ -770,17 +800,22 @@
       el.addEventListener('click', () => showToast('🔥 개발 중이에요! 조금만 기다려 주세요'));
     });
 
-    const remiconModal = document.getElementById('remiconModal');
-    const openRemicon = () => remiconModal.classList.add('show');
-    const closeRemicon = () => remiconModal.classList.remove('show');
-    const remiconCard = document.getElementById('remiconTestCard');
-    remiconCard.addEventListener('click', openRemicon);
-    remiconCard.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRemicon(); }
+    const closeModals = () => {
+      document.querySelectorAll('.modal-back.show').forEach((m) => m.classList.remove('show'));
+    };
+    document.querySelectorAll('[data-modal]').forEach((card) => {
+      const modal = document.getElementById(card.dataset.modal);
+      const open = () => modal.classList.add('show');
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
     });
-    document.getElementById('remiconModalClose').addEventListener('click', closeRemicon);
-    remiconModal.addEventListener('click', (e) => { if (e.target === remiconModal) closeRemicon(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeRemicon(); });
+    document.querySelectorAll('.modal-back').forEach((modal) => {
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModals(); });
+      modal.querySelector('.modal-close').addEventListener('click', closeModals);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModals(); });
 
     const avatarImg = document.getElementById('avatarImg');
     const autoCropAvatar = () => {
